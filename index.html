@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucky or Learned? A quiz that knows when you guessed</title>
+<meta name="description" content="Answer, then say how sure you are. See which right answers were luck and which wrong answers are misconceptions.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><img src="favicon.svg" alt="" width="28" height="28"> Lucky or Learned?</a>
+  <nav><a href="#make" id="nav-make">Make your own quiz</a></nav>
+</header>
+
+<main>
+  <section id="start" class="screen">
+    <p class="kicker">A quiz that knows when you guessed</p>
+    <h1>A score of 8 out of 10 hides two things.</h1>
+    <p class="lead">Some of those 8 were lucky guesses. And some of the 2 you got wrong, you were <em>sure</em> about.
+      Those confident mistakes are misconceptions, the hardest thing to unlearn and the most important to find.</p>
+    <ol class="how">
+      <li><b>Answer</b> each question.</li>
+      <li><b>Say how sure you are:</b> guessing, fairly sure or certain.</li>
+      <li><b>See</b> what you have learned, what was luck, and what you believe that isn't true.</li>
+    </ol>
+    <div class="card quizcard">
+      <p class="muted small" id="quiz-source">Built-in quiz</p>
+      <h2 id="quiz-title">Forces and motion</h2>
+      <p class="muted" id="quiz-count">12 questions · about 6 minutes</p>
+      <p id="link-error" class="error" hidden>That quiz link is broken or incomplete, so here is the built-in quiz instead.</p>
+      <fieldset class="selfrate">
+        <legend>Before you start: how well do you think you understand this topic?</legend>
+        <div class="scale" id="pre-scale"></div>
+        <p class="muted small">Optional. You'll be asked again at the end.</p>
+      </fieldset>
+      <button class="primary" id="begin">Start the quiz</button>
+    </div>
+    <p class="muted small privacy">Nothing you answer leaves this page. There is no account and no tracking.</p>
+  </section>
+
+  <section id="quiz" class="screen" hidden>
+    <div class="progress"><div id="bar"></div></div>
+    <p class="muted small" id="qnum"></p>
+    <h2 id="qtext" class="qtext"></h2>
+    <div id="options" class="options" role="radiogroup" aria-labelledby="qtext"></div>
+    <fieldset class="confidence">
+      <legend>How sure are you?</legend>
+      <div id="levels" class="levels" role="radiogroup"></div>
+      <p class="muted small" id="marks-hint">Marks: right +1, +2, +3. Wrong 0, −2, −6. Be honest: that scores best.</p>
+    </fieldset>
+    <button class="primary" id="next" disabled>Next</button>
+  </section>
+
+  <section id="results" class="screen" hidden>
+    <p class="kicker">Your results</p>
+    <div class="scores">
+      <div class="score"><span class="big" id="plain"></span><span>Plain score</span><span class="muted small">What most quizzes show</span></div>
+      <div class="score main"><span class="big" id="understanding"></span><span>Understanding score</span><span class="muted small">Rewards being right <em>and</em> sure; costs you for being sure and wrong</span></div>
+    </div>
+    <div class="tiles">
+      <div class="tile learned"><span class="n" id="n-learned"></span><b>Learned</b><span>Right, and you knew it</span></div>
+      <div class="tile lucky"><span class="n" id="n-lucky"></span><b>Lucky</b><span>Right, but you were guessing</span></div>
+      <div class="tile mistake"><span class="n" id="n-mistake"></span><b>Confident mistakes</b><span>Wrong, but you were certain</span></div>
+      <div class="tile gap"><span class="n" id="n-gap"></span><b>Honest gaps</b><span>Wrong, and you weren't sure</span></div>
+    </div>
+    <p class="headline" id="headline"></p>
+
+    <h2>How well do you know what you know?</h2>
+    <p class="muted">When you say how sure you are, how often are you right? Each bar should land in its shaded band.</p>
+    <div id="calibration" class="calibration"></div>
+    <p id="calib-note"></p>
+
+    <div id="lists"></div>
+
+    <div class="card">
+      <fieldset class="selfrate">
+        <legend>Now: how well do you think you understand this topic?</legend>
+        <div class="scale" id="post-scale"></div>
+      </fieldset>
+      <div class="row">
+        <button id="copy">Copy my results</button>
+        <button id="again">Try again</button>
+      </div>
+      <p class="muted small" id="copied" hidden>Copied. Paste it wherever your teacher or tester asked.</p>
+    </div>
+  </section>
+
+  <section id="make" class="screen" hidden>
+    <p class="kicker">For teachers</p>
+    <h1>Make your own quiz</h1>
+    <p class="lead">Type questions in this simple format, then share the link. The quiz travels inside the link, so nothing is stored anywhere.</p>
+    <pre class="format"># Title of the quiz
+
+Q: The question
+- a wrong option
+* the right option
+- another wrong option
+> What to read if you got it wrong.</pre>
+    <label for="editor" class="label">Your quiz</label>
+    <textarea id="editor" rows="16" spellcheck="false"></textarea>
+    <p id="parse-status" class="small" aria-live="polite"></p>
+    <div class="row">
+      <button class="primary" id="make-link">Create a link</button>
+      <button id="try">Try it</button>
+    </div>
+    <div id="share" hidden>
+      <label for="share-url" class="label">Share this link</label>
+      <div class="row"><input id="share-url" readonly><button id="copy-link">Copy</button></div>
+      <p class="muted small" id="share-note"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="muted small">
+  Scoring by certainty-based marking (A. R. Gardner-Medwin). Free and open source:
+  <a href="https://github.com/abhinav343/lucky-or-learned">github.com/abhinav343/lucky-or-learned</a>
+</footer>
+</body>
+</html>
