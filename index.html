@@ -44,7 +44,7 @@
   <section id="quiz" class="screen" hidden>
     <div class="progress"><div id="bar"></div></div>
     <p class="muted small" id="qnum"></p>
-    <h2 id="qtext" class="qtext"></h2>
+    <h2 id="qtext" class="qtext" tabindex="-1"></h2>
     <div id="options" class="options" role="radiogroup" aria-labelledby="qtext"></div>
     <fieldset class="confidence">
       <legend>How sure are you?</legend>
@@ -55,7 +55,7 @@
   </section>
 
   <section id="results" class="screen" hidden>
-    <p class="kicker">Your results</p>
+    <h1 class="kicker" id="results-title" tabindex="-1">Your results</h1>
     <div class="scores">
       <div class="score"><span class="big" id="plain"></span><span>Plain score</span><span class="muted small">What most quizzes show</span></div>
       <div class="score main"><span class="big" id="understanding"></span><span>Understanding score</span><span class="muted small">Rewards being right <em>and</em> sure; costs you for being sure and wrong</span></div>

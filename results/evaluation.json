@@ -8,18 +8,21 @@
     {
       "overconfidence": 0,
       "correlationWithKnowledge": {
-        "plainScore": 0.937,
-        "understandingScore": 0.859
+        "plainScore": 0.938,
+        "understandingScore": 0.86
       },
       "sameScorePairs": {
-        "pairs": 116543,
-        "understandingScoreRanksFewerMisconceptionsHigher": 0.908,
+        "pairs": 118381,
+        "strictlyHigher": 0.897,
+        "ties": 0.029,
+        "withTiesAsHalf": 0.911,
         "plainScore": 0.5
       },
-      "shareOfRightAnswersThatWereGuesses": 0.185,
+      "rightAnswersThatCameFromGuessing": 0.184,
+      "rightAnswersMarkedLucky": 0.184,
       "misconceptionFlags": {
         "allWrongAnswers": {
-          "precision": 0.388,
+          "precision": 0.387,
           "recall": 1
         },
         "confidentMistakes": {
@@ -31,22 +34,25 @@
     {
       "overconfidence": 0.2,
       "correlationWithKnowledge": {
-        "plainScore": 0.931,
+        "plainScore": 0.936,
         "understandingScore": 0.876
       },
       "sameScorePairs": {
-        "pairs": 118446,
-        "understandingScoreRanksFewerMisconceptionsHigher": 0.822,
+        "pairs": 119326,
+        "strictlyHigher": 0.805,
+        "ties": 0.039,
+        "withTiesAsHalf": 0.825,
         "plainScore": 0.5
       },
-      "shareOfRightAnswersThatWereGuesses": 0.15,
+      "rightAnswersThatCameFromGuessing": 0.186,
+      "rightAnswersMarkedLucky": 0.15,
       "misconceptionFlags": {
         "allWrongAnswers": {
-          "precision": 0.393,
+          "precision": 0.391,
           "recall": 1
         },
         "confidentMistakes": {
-          "precision": 0.816,
+          "precision": 0.813,
           "recall": 0.7
         }
       }
@@ -54,18 +60,21 @@
     {
       "overconfidence": 0.4,
       "correlationWithKnowledge": {
-        "plainScore": 0.934,
-        "understandingScore": 0.887
+        "plainScore": 0.938,
+        "understandingScore": 0.889
       },
       "sameScorePairs": {
-        "pairs": 115217,
-        "understandingScoreRanksFewerMisconceptionsHigher": 0.767,
+        "pairs": 116889,
+        "strictlyHigher": 0.746,
+        "ties": 0.043,
+        "withTiesAsHalf": 0.768,
         "plainScore": 0.5
       },
-      "shareOfRightAnswersThatWereGuesses": 0.109,
+      "rightAnswersThatCameFromGuessing": 0.182,
+      "rightAnswersMarkedLucky": 0.112,
       "misconceptionFlags": {
         "allWrongAnswers": {
-          "precision": 0.393,
+          "precision": 0.394,
           "recall": 1
         },
         "confidentMistakes": {

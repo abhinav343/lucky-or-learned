@@ -19,7 +19,7 @@ function run(overconfidence) {
   const rng = mulberry32(SEED);
   const truth = [], plain = [], cbm = [], held = [];
   const flags = { confident: { tp: 0, fp: 0 }, wrong: { tp: 0, fp: 0 } };
-  let planted = 0, rightTotal = 0, rightLucky = 0;
+  let planted = 0, rightTotal = 0, rightLucky = 0, rightGuessed = 0;
   for (let s = 0; s < N; s++) {
     const k = rng(), m = rng() * 0.6;
     const known = new Set(), misconceptions = new Set();
@@ -32,6 +32,7 @@ function run(overconfidence) {
     planted += misconceptions.size;
     rightTotal += sum.counts.learned + sum.counts.lucky; rightLucky += sum.counts.lucky;
     for (const r of responses) {
+      if (r.correct && !known.has(r.id)) rightGuessed++;
       if (r.correct) continue;
       const real = misconceptions.has(r.id);
       flags.wrong[real ? 'tp' : 'fp']++;
@@ -40,19 +41,22 @@ function run(overconfidence) {
   }
   // Students with the same plain score: does the understanding score put the one with fewer misconceptions higher?
   // The plain score cannot (it ties them), so 0.5 is the plain score's level.
-  let pairs = 0, ordered = 0;
+  let pairs = 0, ordered = 0, higher = 0, ties = 0;
   for (let a = 0; a < N; a++) for (let b = a + 1; b < N; b++) {
     if (plain[a] !== plain[b] || held[a] === held[b]) continue;
     pairs++;
     const fewer = held[a] < held[b] ? a : b, more = fewer === a ? b : a;
+    if (cbm[fewer] > cbm[more]) higher++; else if (cbm[fewer] === cbm[more]) ties++;
     ordered += cbm[fewer] > cbm[more] ? 1 : cbm[fewer] === cbm[more] ? 0.5 : 0;
   }
   const pr = f => ({ precision: r3(f.tp / (f.tp + f.fp)), recall: r3(f.tp / planted) });
   return {
     overconfidence,
     correlationWithKnowledge: { plainScore: r3(pearson(plain, truth)), understandingScore: r3(pearson(cbm, truth)) },
-    sameScorePairs: { pairs, understandingScoreRanksFewerMisconceptionsHigher: r3(ordered / pairs), plainScore: 0.5 },
-    shareOfRightAnswersThatWereGuesses: r3(rightLucky / rightTotal),
+    sameScorePairs: { pairs, strictlyHigher: r3(higher / pairs), ties: r3(ties / pairs), withTiesAsHalf: r3(ordered / pairs), plainScore: 0.5 },
+    // Guessed questions answered right, whatever the student said; and right answers the student rated "Guessing".
+    rightAnswersThatCameFromGuessing: r3(rightGuessed / rightTotal),
+    rightAnswersMarkedLucky: r3(rightLucky / rightTotal),
     misconceptionFlags: { allWrongAnswers: pr(flags.wrong), confidentMistakes: pr(flags.confident) },
   };
 }
@@ -101,9 +105,9 @@ function chart(file, title, subtitle, series, rows, axisLabel, ref) {
 }
 const rows = results.settings.map(r => ({ ...r, label: `${Math.round(r.overconfidence * 100)}%` }));
 chart('figures/same-score-pairs.svg', 'Same plain score. Who holds fewer misconceptions?',
-  `Pairs of simulated students with equal plain scores: share the understanding score orders correctly`,
-  [{ name: 'Understanding score', color: BLUE, value: r => r.sameScorePairs.understandingScoreRanksFewerMisconceptionsHigher }],
-  rows, 'Share of pairs ordered correctly', { value: 0.5, label: 'Plain score: a tie, no better than a coin flip' });
+  `Pairs of simulated students with equal plain scores: share where the understanding score is strictly higher for the one with fewer`,
+  [{ name: 'Understanding score', color: BLUE, value: r => r.sameScorePairs.strictlyHigher }],
+  rows, 'Share of pairs ordered correctly', { value: 0.5, label: 'Plain score: always a tie, no better than a coin flip' });
 chart('figures/misconception-precision.svg', 'How often is a flagged answer a real misconception?',
   `Precision of each flag against misconceptions planted in ${N.toLocaleString('en')} simulated students`,
   [{ name: 'Every wrong answer', color: ORANGE, value: r => r.misconceptionFlags.allWrongAnswers.precision },

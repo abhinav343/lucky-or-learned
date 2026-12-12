@@ -23,7 +23,7 @@ The copied results look like this:
 ```
 Lucky or Learned? results: Forces and motion
 Understanding before: 4/5, after: 3/5
-Plain score: 8/12. Understanding score: 31%
+Plain score: 8/12. Understanding score: 22%
 Learned 6, lucky 2, confident mistakes 2, honest gaps 2
 Answers: q1:right:C q2:wrong:C ...
 ```

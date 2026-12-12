@@ -17,3 +17,14 @@ test('the physics set survives the text format', () => {
   const plain = { title: PHYSICS.title, questions: PHYSICS.questions.map(({ misconception, ...q }) => q) };
   assert.deepEqual(parseQuiz(quizToText(plain)), plain);
 });
+
+test('no answer position is a shortcut: always picking one position scores at most 5 of 12', () => {
+  for (let pos = 0; pos < 4; pos++) {
+    const score = PHYSICS.questions.filter(q => q.answer === pos).length;
+    assert.ok(score <= 5, `position ${pos + 1} scores ${score}`);
+  }
+});
+
+test('the misconception option is not always in the same position', () => {
+  assert.ok(new Set(PHYSICS.questions.map(q => q.misconception)).size >= 3);
+});

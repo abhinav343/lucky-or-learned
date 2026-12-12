@@ -74,12 +74,13 @@ and "Certain". Results (seed 2026, `results/evaluation.json`):
 
 | Overconfidence | 0% | 20% | 40% |
 |---|---|---|---|
-| Same plain score: pairs where the understanding score ranks the student with fewer misconceptions higher | **91%** | **82%** | **77%** |
+| Same plain score: pairs where the understanding score is strictly higher for the student with fewer misconceptions (ties) | **90%** (3%) | **81%** (4%) | **75%** (4%) |
 | A flagged answer is a real misconception: *every wrong answer* | 39% | 39% | 39% |
-| A flagged answer is a real misconception: *confident mistakes only* | **100%** | **82%** | **70%** |
+| A flagged answer is a real misconception: *confident mistakes only* | **100%** | **81%** | **70%** |
 | Share of misconceptions caught by "confident mistakes" | 70% | 70% | 71% |
-| Share of right answers that were guesses | 19% | 15% | 11% |
-| Correlation with how many questions the student knows: plain score | 0.94 | 0.93 | 0.93 |
+| Right answers that came from guessing | 18% | 19% | 18% |
+| Right answers the student marked "Guessing" (shown as Lucky) | 18% | 15% | 11% |
+| Correlation with how many questions the student knows: plain score | 0.94 | 0.94 | 0.94 |
 | Correlation with how many questions the student knows: understanding score | 0.86 | 0.88 | 0.89 |
 
 ![Same plain score: the understanding score ranks the student with fewer misconceptions higher](figures/same-score-pairs.svg)
@@ -88,13 +89,17 @@ and "Certain". Results (seed 2026, `results/evaluation.json`):
 
 What this shows:
 
-- **Two students with the same plain score are not the same.** The plain score can't tell them apart. In 77–91% of
-  such pairs, the understanding score ranks the one with fewer misconceptions higher.
+- **Two students with the same plain score are not the same.** The plain score can't tell them apart. In 75–90% of
+  such pairs, the understanding score is strictly higher for the one with fewer misconceptions. Most of the rest are
+  ties.
 - **"Confident mistakes" point to real misconceptions.** Flagging every wrong answer would be right only 39% of the
   time. Flagging only confident mistakes is right 70–100% of the time, depending on how overconfident students are.
   The cost is that it misses the 30% of misconceptions held without certainty.
+- **Lucky only catches guesses that students admit to.** About 18% of right answers are guesses in every setting. A
+  student who marks guesses as "Fairly sure" or "Certain" leaves fewer of them in Lucky: 18% at 0% overconfidence,
+  11% at 40%.
 - **One honest finding against it:** if all you want is to rank students by how many questions they know, the plain
-  score is slightly better (0.93 against 0.86–0.89). The understanding score deliberately punishes confident wrong
+  score is slightly better (0.94 against 0.86–0.89). The understanding score deliberately punishes confident wrong
   beliefs, which isn't the same as knowing less. It measures something different, and that is the point.
 
 **Limits.** These are simulated students. The model is ours, so the numbers show what the method *can* do when
@@ -111,7 +116,7 @@ No build step and no libraries. Serve the folder with any static server, for exa
 `python -m http.server`, and open `http://localhost:8000`.
 
 ```
-node --test tests/          # 21 tests
+node --test tests/          # 34 tests
 node scripts/evaluate.mjs   # rerun the simulation and redraw the charts
 ```
 
@@ -119,6 +124,7 @@ node scripts/evaluate.mjs   # rerun the simulation and redraw the charts
 |---|---|
 | `src/scoring.js` | Certainty-based marks, the four categories, calibration |
 | `src/format.js` | The teacher text format and share links |
+| `src/messages.js` | The sentences on the results page, such as the calibration note |
 | `src/questions.js` | The 12 built-in physics questions |
 | `src/simulate.js` | Virtual students for the evaluation |
 | `app.js`, `index.html`, `style.css` | The page |

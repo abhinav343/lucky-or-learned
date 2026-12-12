@@ -1,6 +1,7 @@
 import { LEVELS, category, summarize } from './src/scoring.js';
 import { parseQuiz, quizToText, encodeQuiz, decodeQuiz } from './src/format.js';
 import { PHYSICS } from './src/questions.js';
+import { calibrationNote, headline, duration } from './src/messages.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -26,8 +27,7 @@ function scale(container, onPick) {
 function loadStart() {
   $('quiz-title').textContent = quiz.title || 'Quiz';
   $('quiz-source').textContent = builtIn ? 'Built-in quiz' : 'Quiz shared by a teacher';
-  const n = quiz.questions.length;
-  $('quiz-count').textContent = `${n} question${n === 1 ? '' : 's'} · about ${Math.max(1, Math.round(n / 2))} minute${n < 4 ? '' : 's'}`;
+  $('quiz-count').textContent = duration(quiz.questions.length);
   pre = null; scale($('pre-scale'), v => { pre = v; });
   show('start');
 }
@@ -59,7 +59,7 @@ $('next').onclick = () => {
   const q = quiz.questions[i];
   answers.push({ id: q.id, picked, level, correct: picked === q.answer });
   i++;
-  if (i < quiz.questions.length) { renderQuestion(); $('qtext').focus?.(); window.scrollTo(0, 0); }
+  if (i < quiz.questions.length) { renderQuestion(); window.scrollTo(0, 0); $('qtext').focus(); }
   else renderResults();
 };
 
@@ -81,11 +81,8 @@ function renderResults() {
   $('understanding').textContent = `${Math.round(s.cbmPercent)}%`;
   $('n-learned').textContent = s.counts.learned; $('n-lucky').textContent = s.counts.lucky;
   $('n-mistake').textContent = s.counts['confident-mistake']; $('n-gap').textContent = s.counts.gap;
-  const m = s.counts['confident-mistake'], l = s.counts.lucky;
-  $('headline').textContent = m
-    ? `You were certain about ${m} wrong answer${m === 1 ? '' : 's'}. Those are the ones to fix first: they are below.`
-    : l ? `No confident mistakes. But ${l} of your right answer${l === 1 ? ' was a guess' : 's were guesses'}, so it is worth checking ${l === 1 ? 'it' : 'them'}.`
-    : 'No confident mistakes and no lucky guesses. You know what you know.';
+  const m = s.counts['confident-mistake'];
+  $('headline').textContent = headline(s);
 
   $('calibration').replaceChildren(...s.calibration.map(c => {
     const [lo, hi] = BANDS[c.level], rate = c.rightRate === null ? null : Math.round(c.rightRate * 100);
@@ -97,12 +94,7 @@ function renderResults() {
     return el('div', { className: 'cal-row' }, el('span', { textContent: `${LEVELS[c.level]} (${c.n})` }), track,
       el('span', { className: 'cal-val', textContent: rate === null ? 'none' : `${rate}%` }));
   }));
-  const certain = s.calibration[2], guess = s.calibration[0];
-  $('calib-note').textContent = certain.n && certain.rightRate < .8
-    ? `When you said "Certain", you were right ${Math.round(certain.rightRate * 100)}% of the time. Certain should mean better than 4 in 5, so you are sometimes surer than you should be.`
-    : guess.n >= 3 && guess.rightRate > .67
-      ? `When you said "Guessing", you were right ${Math.round(guess.rightRate * 100)}% of the time. You know more than you think: trust yourself a little more.`
-      : s.n ? 'Your confidence matches how often you are right. That is a real skill.' : '';
+  $('calib-note').textContent = calibrationNote(s);
 
   const groups = [
     ['confident-mistake', 'mistake', 'Confident mistake', 'Confident mistakes: fix these first'],
@@ -132,6 +124,7 @@ function renderResults() {
   };
   $('bar').style.width = '100%';
   show('results');
+  $('results-title').focus();
 }
 $('again').onclick = () => loadStart();
 
