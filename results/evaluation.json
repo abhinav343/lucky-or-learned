@@ -1,0 +1,78 @@
+{
+  "note": "Simulated students, not real ones. See README for the model and its limits.",
+  "students": 2000,
+  "seed": 2026,
+  "questions": 12,
+  "misconceptionCertainty": 0.7,
+  "settings": [
+    {
+      "overconfidence": 0,
+      "correlationWithKnowledge": {
+        "plainScore": 0.937,
+        "understandingScore": 0.859
+      },
+      "sameScorePairs": {
+        "pairs": 116543,
+        "understandingScoreRanksFewerMisconceptionsHigher": 0.908,
+        "plainScore": 0.5
+      },
+      "shareOfRightAnswersThatWereGuesses": 0.185,
+      "misconceptionFlags": {
+        "allWrongAnswers": {
+          "precision": 0.388,
+          "recall": 1
+        },
+        "confidentMistakes": {
+          "precision": 1,
+          "recall": 0.704
+        }
+      }
+    },
+    {
+      "overconfidence": 0.2,
+      "correlationWithKnowledge": {
+        "plainScore": 0.931,
+        "understandingScore": 0.876
+      },
+      "sameScorePairs": {
+        "pairs": 118446,
+        "understandingScoreRanksFewerMisconceptionsHigher": 0.822,
+        "plainScore": 0.5
+      },
+      "shareOfRightAnswersThatWereGuesses": 0.15,
+      "misconceptionFlags": {
+        "allWrongAnswers": {
+          "precision": 0.393,
+          "recall": 1
+        },
+        "confidentMistakes": {
+          "precision": 0.816,
+          "recall": 0.7
+        }
+      }
+    },
+    {
+      "overconfidence": 0.4,
+      "correlationWithKnowledge": {
+        "plainScore": 0.934,
+        "understandingScore": 0.887
+      },
+      "sameScorePairs": {
+        "pairs": 115217,
+        "understandingScoreRanksFewerMisconceptionsHigher": 0.767,
+        "plainScore": 0.5
+      },
+      "shareOfRightAnswersThatWereGuesses": 0.109,
+      "misconceptionFlags": {
+        "allWrongAnswers": {
+          "precision": 0.393,
+          "recall": 1
+        },
+        "confidentMistakes": {
+          "precision": 0.696,
+          "recall": 0.708
+        }
+      }
+    }
+  ]
+}
