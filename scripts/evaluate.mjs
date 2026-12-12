@@ -105,7 +105,7 @@ function chart(file, title, subtitle, series, rows, axisLabel, ref) {
 }
 const rows = results.settings.map(r => ({ ...r, label: `${Math.round(r.overconfidence * 100)}%` }));
 chart('figures/same-score-pairs.svg', 'Same plain score. Who holds fewer misconceptions?',
-  `Pairs of simulated students with equal plain scores: share where the understanding score is strictly higher for the one with fewer`,
+  `Pairs of simulated students with equal plain scores (ties counted as not ordered)`,
   [{ name: 'Understanding score', color: BLUE, value: r => r.sameScorePairs.strictlyHigher }],
   rows, 'Share of pairs ordered correctly', { value: 0.5, label: 'Plain score: always a tie, no better than a coin flip' });
 chart('figures/misconception-precision.svg', 'How often is a flagged answer a real misconception?',
