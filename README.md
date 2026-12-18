@@ -116,7 +116,7 @@ No build step and no libraries. Serve the folder with any static server, for exa
 `python -m http.server`, and open `http://localhost:8000`.
 
 ```
-node --test tests/          # 34 tests
+node --test                 # 34 tests
 node scripts/evaluate.mjs   # rerun the simulation and redraw the charts
 ```
 

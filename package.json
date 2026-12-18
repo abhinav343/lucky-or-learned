@@ -2,5 +2,5 @@
   "name": "lucky-or-learned",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test tests/" }
+  "scripts": { "test": "node --test" }
 }
