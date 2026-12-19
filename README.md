@@ -21,10 +21,10 @@ fall faster. The built-in quiz is 12 original questions on misconceptions like t
 2. **Say how sure you are:** *Guessing*, *Fairly sure* or *Certain*. You can't go on until you pick both.
 3. **See your results**, split four ways:
 
-| | Sure | Not sure |
-|---|---|---|
-| **Right** | **Learned** | **Lucky**: right, but a guess |
-| **Wrong** | **Confident mistake**: a misconception, shown first, with the explanation | **Honest gap**: you knew you didn't know |
+| | Guessing | Fairly sure | Certain |
+|---|---|---|---|
+| **Right** | **Lucky**: right, but a guess | **Learned** | **Learned** |
+| **Wrong** | **Honest gap**: you knew you didn't know | **Honest gap**: you weren't certain | **Confident mistake**: a misconception, shown first, with the explanation |
 
 The results also show:
 
